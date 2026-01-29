@@ -1,0 +1,371 @@
+
+
+
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CHM 101 25/26 pq Interactive Quiz</title>
+  <style>
+    :root{--bg:#0f172a;--card:#111827;--accent:#06b6d4;--muted:#94a3b8;--white:#e6eef6}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;background:linear-gradient(180deg,#071022 0%, #071a2a 100%);color:var(--white);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:920px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px}
+    h1{margin:0;font-size:20px}
+    .meta{color:var(--muted);font-size:13px}
+    .card{background:rgba(255,255,255,0.03);padding:20px;border-radius:12px;margin-top:18px;box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+    .question{font-size:18px;margin-bottom:12px}
+    .choices{display:flex;flex-direction:column;gap:8px}
+    .choice{background:#072031;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+    .choice:hover{transform:translateY(-2px)}
+    .choice.selected{outline:3px solid rgba(6,182,212,0.12);background:#2babff}
+    .controls{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+    button{background:var(--accent);color:#042029;border:0;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+    button.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--white)}
+    .progress{height:10px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#60a5fa);width:0%}
+    .footer{margin-top:16px;color:var(--muted);font-size:13px}
+    .result{padding:18px;border-radius:10px;background:linear-gradient(180deg, rgba(2,6,23,0.85), rgba(2,6,23,0.6));}
+    .review{margin-top:12px}
+    .q-review{background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;margin-bottom:10px}
+    @media(max-width:560px){.wrap{padding:12px}h1{font-size:18px}.question{font-size:16px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>CHM 101 25/26 pq  Interactive MCQ Quiz PRT 2</h1>
+        <div class="meta">32 multiple-choice questions </div>
+      </div>
+    </header><div class="card" id="quiz-card">
+  <div class="progress" aria-hidden><i id="progress-bar"></i></div>
+  <div style="height:14px"></div>
+  <div id="q-area">
+    </div>
+
+  <div class="controls">
+    <div style="display:flex;gap:8px">
+      <button id="prevBtn" class="secondary">Previous</button>
+      <button id="nextBtn">Next</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button id="submitBtn" class="secondary">Submit</button>
+      <div style="color:var(--muted);font-size:13px">Q <span id="q-num">1</span> / <span id="q-total">10</span></div>
+    </div>
+  </div>
+
+  <div class="footer">Tip: Select an answer and press Next. You can review answers after submission.</div>
+</div>
+
+<div id="result-area" style="display:none" class="card">
+  <div class="result">
+    <h2 id="score-title"></h2>
+    <p id="score-summary" class="meta"></p>
+  </div>
+  <div class="review" id="review-list"></div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button id="retryBtn">Retake Quiz</button>
+    <button id="exportBtn" class="secondary">Export Results</button>
+  </div>
+</div>
+<br><br><br>
+  <a href="https://wa.me/+2349036795652"><button>Contact The Developer</button></a>
+    <a href="https://wa.me/+2349036795652"><button>Support Project</button></a><br><br>
+   <button onclick="shareOnWhatsApp()">Share Quiz link via WhatsApp</button>
+  <h2>Designed by Readone</h2>
+  </div>
+   <script>
+      
+      
+
+
+
+
+
+
+
+
+const QUESTIONS = [
+  {
+    q: "What is the process called when a solid transforms directly into a gaseous state?",
+    c: ["Evaporation", "Sublimation", "Vaporization", "Condensation"],
+    a: 1,
+  },
+  {
+    q: "Faraday's first law of electrolysis states that the mass of a substance deposited is proportional to the:",
+    c: ["Voltage applied", "Time of electrolysis", "Quantity of electricity passed", "Concentration of electrolyte"],
+    a: 2,
+  },
+  {
+    q: "A zero-order reaction has the same unit for its rate constant as:",
+    c: ["Rate", "Time", "Reactant concentration", "Temperature"],
+    a: 0,
+  },
+  {
+    q: "The 'plum pudding' atomic model was proposed by:",
+    c: ["Ernest Rutherford", "J.J. Thomson", "Niels Bohr", "John Dalton"],
+    a: 1,
+  },
+  {
+    q: "The Aufbau principle dictates the filling order of which orbitals?",
+    c: ["3d", "4s", "5p", "All of the above"],
+    a: 3,
+  },
+  {
+    q: "The number of molecules involved in an elementary chemical reaction is known as the:",
+    c: ["Reaction order", "Stoichiometric number", "Molecularity", "Rate constant"],
+    a: 2,
+  },
+  {
+    q: "In which state of matter do molecules move most freely?",
+    c: ["Gas", "Solid", "Liquid", "Plasma"],
+    a: 0,
+  },
+  {
+    q: "Which subatomic particle carries no electrical charge?",
+    c: ["Proton", "Electron", "Neutron", "Positron"],
+    a: 2,
+  },
+  {
+    q: "In a zero-order reaction with k = 0.003, how long does it take for concentration to fall from 0.1 M to 0.075 M?",
+    c: ["8.33 seconds", "25 seconds", "75 seconds", "0.83 seconds"],
+    a: 0,
+  },
+  {
+    q: "In heterogeneous equilibrium, which species are omitted from the Kc expression?",
+    c: ["Solids", "Gases", "Liquids", "Pure solids and liquids"],
+    a: 3,
+  },
+  {
+    q: "A chemical system consisting of two immiscible liquids is classified as a:",
+    c: ["One-phase system", "Two-phase system", "Homogeneous mixture", "Solution"],
+    a: 1,
+  },
+  {
+    q: "Radioactive decay typically follows which reaction order?",
+    c: ["Zero order", "First order", "Second order", "Third order"],
+    a: 1,
+  },
+  {
+    q: "According to Dalton's law of partial pressures, the total pressure of a gas mixture is the:",
+    c: ["Sum of the partial pressures", "Average of the partial pressures", "Difference of the partial pressures", "Product of the partial pressures"],
+    a: 0,
+  },
+  {
+    q: "Matter is built up of discrete tiny particles called:",
+    c: ["Atoms, neutrinos, and ions", "Atoms, molecules, and ions", "Neutrons, protons, and electrons", "Positrons and neutrons"],
+    a: 1,
+  },
+  {
+    q: "Which scientist performed the oil drop experiment to determine the charge of an electron?",
+    c: ["J.J. Thomson", "Robert Millikan", "Ernest Rutherford", "Niels Bohr"],
+    a: 1,
+  },
+  {
+    q: "What is the standard hydrogen electrode (SHE) potential?",
+    c: ["+1.00 V", "0.00 V", "-1.00 V", "+0.76 V"],
+    a: 1,
+  },
+  {
+    q: "Electrolytic cells are characterized as being:",
+    c: ["Spontaneous and requiring no electricity", "Non-spontaneous and requiring electricity", "Spontaneous and requiring electricity", "Non-spontaneous and requiring no electricity"],
+    a: 1,
+  },
+  {
+    q: "Which phase change process generally involves the largest change in enthalpy (is most positive)?",
+    c: ["Enthalpy of fusion", "Enthalpy of vaporization", "Enthalpy of condensation", "Enthalpy of sublimation"],
+    a: 3,
+  },
+  {
+    q: "Who formulated the law of conservation of mass?",
+    c: ["Antoine Lavoisier", "John Dalton", "Joseph Proust", "Robert Boyle"],
+    a: 0,
+  },
+  {
+    q: "Esterification involves the reaction between an alcohol and a/an:",
+    c: ["Carboxylic acid", "Alkane", "Aldehyde", "Ketone"],
+    a: 0,
+  },
+  {
+    q: "The purple color observed in iodine systems is due to which phase?",
+    c: ["Solid iodine", "Liquid iodine", "Gaseous iodine molecules", "Aqueous iodine"],
+    a: 2,
+  },
+  {
+    q: "A voltaic cell with a standard cell potential (E°) of -1.00 V is:",
+    c: ["Spontaneous", "Non-spontaneous", "At equilibrium", "Impossible"],
+    a: 1,
+  },
+  {
+    q: "What are the functions of a salt bridge in a voltaic cell?",
+    c: ["Completing the circuit", "Maintaining electrical neutrality", "Preventing mixing of electrolytes", "All of the above"],
+    a: 3,
+  },
+  {
+    q: "Which factor affects the equilibrium constant (Kc) but not the equilibrium position?",
+    c: ["Concentration", "Pressure", "Catalyst", "Volume"],
+    a: 2,
+  },
+  {
+    q: "Calculate the specific heat capacity of a 500g metal that absorbs 4200 J and rises by 20°C.",
+    c: ["420 J/kg°C", "4200 J/kg°C", "210 J/kg°C", "1050 J/kg°C"],
+    a: 0,
+  },
+  {
+    q: "What are the standard quality factors (Q) for alpha and beta radiation respectively?",
+    c: ["Alpha=1, Beta=20", "Alpha=5, Beta=5", "Alpha=1, Beta=1", "Alpha=20, Beta=1"],
+    a: 3,
+  },
+  {
+    q: "According to the Bronsted-Lowry theory, an acid is a/an:",
+    c: ["Proton donor", "Proton acceptor", "Electron pair acceptor", "Electron pair donor"],
+    a: 0,
+  },
+  {
+    q: "Px, Py, and Pz orbitals are referred to as 'degenerate' because they:",
+    c: ["Have the same energy level", "Have the same orientation", "Are in different shells", "Contain the same number of electrons"],
+    a: 0,
+  },
+  {
+    q: "In alpha radiation, the nucleus experiences a:",
+    c: ["Decrease in mass number by 4 and increase in atomic number by 2", "Decrease in mass number by 4 and decrease in atomic number by 2", "Increase in atomic number by 2 and increase in mass number by 4", "No change"],
+    a: 1,
+  },
+  {
+    q: "What is the molecular geometry of silane (SiH4)?",
+    c: ["Octahedral", "Trigonal bipyramidal", "Tetrahedral", "Square planar"],
+    a: 2,
+  },
+  {
+    q: "Which principle states that no two electrons in an atom can have the same four quantum numbers?",
+    c: ["Aufbau principle", "Pauli exclusion principle", "Hund's rule", "Heisenberg uncertainty principle"],
+    a: 1,
+  },
+  {
+    q: "What is the steric number and molecular geometry of water (H2O)?",
+    c: ["SN=3, Linear", "SN=4, Bent", "SN=4, Trigonal planar", "SN=2, Bent"],
+    a: 1,
+  }
+];
+
+        function shareOnWhatsApp() {
+        const message = "https://https://readoneab25.github.io/Bio-101-ecology-cell/";
+        const encodedMessage = encodeURIComponent(message);
+        const whatsappUrl = "whatsapp://send?text=" + encodedMessage;
+        window.open(whatsappUrl, '_blank');
+    }
+    
+   
+       
+    let state = { idx:0, answers: Array(QUESTIONS.length).fill(null) };
+const total = QUESTIONS.length;
+
+function renderQuestion(){
+  const area = document.getElementById('q-area');
+  const q = QUESTIONS[state.idx];
+  document.getElementById('q-num').textContent = state.idx+1;
+  document.getElementById('q-total').textContent = total;
+  const progress = Math.round((state.idx/total)*100);
+  document.getElementById('progress-bar').style.width = progress + '%';
+
+  area.innerHTML = '';
+  const qEl = document.createElement('div');
+  qEl.innerHTML = `<div class="question">${state.idx+1}. ${q.q}</div>`;
+  const choices = document.createElement('div'); choices.className='choices';
+  q.c.forEach((choice, i)=>{
+    const btn = document.createElement('div');
+    btn.className='choice'; btn.tabIndex=0; btn.textContent = String.fromCharCode(65+i)+'. '+choice;
+    if(state.answers[state.idx]===i) btn.classList.add('selected');
+    btn.addEventListener('click', ()=>{
+      // select
+      state.answers[state.idx]=i;
+      document.querySelectorAll('.choice').forEach(el=>el.classList.remove('selected'));
+      btn.classList.add('selected');
+    });
+    choices.appendChild(btn);
+  });
+  qEl.appendChild(choices);
+  area.appendChild(qEl);
+}
+
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  if(state.idx < total-1) state.idx++;
+  renderQuestion();
+});
+
+document.getElementById('prevBtn').addEventListener('click', ()=>{
+  if(state.idx > 0) state.idx--;
+  renderQuestion();
+});
+
+document.getElementById('submitBtn').addEventListener('click', ()=>{
+  // confirm and grade
+  const unanswered = state.answers.filter(a=>a===null).length;
+  if(unanswered>0){
+    if(!confirm(`You have ${unanswered} unanswered questions. Submit anyway?`)) return;
+  }
+  gradeQuiz();
+});
+
+function gradeQuiz(){
+  let correct=0;
+  const review = [];
+  for(let i=0;i<total;i++){
+    const user = state.answers[i];
+    const correctIdx = QUESTIONS[i].a;
+    const ok = user===correctIdx;
+    if(ok) correct++;
+    review.push({i, q:QUESTIONS[i].q, choices:QUESTIONS[i].c, user, correctIdx, ok});
+  }
+  showResult(correct, review);
+}
+
+function showResult(score, review){
+  document.getElementById('quiz-card').style.display='none';
+  const area = document.getElementById('result-area');
+  area.style.display='block';
+  const title = document.getElementById('score-title');
+  title.textContent = `You scored ${score} out of ${total}`;
+  const pct = Math.round((score/total)*100);
+  document.getElementById('score-summary').textContent = `Percentage: ${pct}%`;
+
+  const list = document.getElementById('review-list'); list.innerHTML='';
+  review.forEach(item=>{
+    const div = document.createElement('div'); div.className='q-review';
+    const head = document.createElement('div'); head.style.fontWeight='700'; head.textContent = `${item.i+1}. ${item.q}`;
+    const userAns = document.createElement('div'); userAns.style.marginTop='6px';
+    const ua = item.user===null? 'No answer' : String.fromCharCode(65+item.user)+'. '+item.choices[item.user];
+    const ca = String.fromCharCode(65+item.correctIdx)+'. '+item.choices[item.correctIdx];
+    userAns.innerHTML = `<div><strong>Your answer:</strong> ${ua}</div><div style="margin-top:4px"><strong>Correct answer:</strong> ${ca}</div>`;
+    if(item.ok) userAns.style.color='lightgreen'; else userAns.style.color='#fca5a5';
+    div.appendChild(head); div.appendChild(userAns);
+    list.appendChild(div);
+  });
+}
+
+document.getElementById('retryBtn').addEventListener('click', ()=>{
+  // reset
+  state = { idx:0, answers: Array(total).fill(null) };
+  document.getElementById('result-area').style.display='none';
+  document.getElementById('quiz-card').style.display='block';
+  renderQuestion();
+});
+
+document.getElementById('exportBtn').addEventListener('click', ()=>{
+  const data = {answers: state.answers, questions: QUESTIONS};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'cos101_module1-2_results.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+});
+
+// init
+renderQuestion();
+</script>
+
+
+</body>
+</html>
